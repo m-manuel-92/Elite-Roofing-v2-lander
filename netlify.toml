@@ -1,0 +1,39 @@
+[build]
+  publish = "."
+
+# ── REDIRECTS ──────────────────────────────────────────────────────────────
+[[redirects]]
+  from = "/thank-you"
+  to   = "/thank-you.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to   = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to   = "/privacy.html"
+  status = 200
+
+# ── FORM NOTIFICATIONS ─────────────────────────────────────────────────────
+# ACTION REQUIRED: Replace YOUR_GHL_WEBHOOK_URL with the actual webhook URL
+# from GHL → Automation → Workflows → [Workflow] → Trigger → Webhook URL
+
+[[notifications.webhooks]]
+  event = "submission:created"
+  url   = "YOUR_GHL_WEBHOOK_URL"
+  form  = "lead-form"
+
+[[notifications.email]]
+  event = "submission:created"
+  email = "troy@eliteroofingth.com"
+
+# ── SECURITY HEADERS ───────────────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"

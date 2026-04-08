@@ -1,0 +1,104 @@
+{
+  "funnel_type": "thank_you",
+  "pages": ["landing", "thank_you"],
+  "offer": "Get a Free Estimate — Save $500 Today",
+  "incentive": "Your $500 fast-action discount is reserved. A roofing expert will call you within 24 hours to schedule your free inspection.",
+  "business_name": "Elite Roofing",
+  "tagline": "Terre Haute's Veteran-Owned Roofing Experts",
+  "sub_tagline": "50-Year Warranty · 0% Financing · IICRC Certified",
+  "location": "Terre Haute, IN",
+  "service_area": "30-mile radius from Terre Haute, IN (Vigo County and surrounding areas)",
+  "phone": "(812) 234-7285",
+  "website": "www.eliteroofingterrehaute.com",
+  "contact": {
+    "name": "Troy Clark MBA",
+    "email": "troy@eliteroofingth.com",
+    "phone": "(812) 208-8084"
+  },
+  "lead_contacts": [
+    {
+      "name": "Troy Clark",
+      "role": "Primary",
+      "phone": "812-208-8084",
+      "email": "troy@eliteroofingth.com"
+    },
+    {
+      "name": "Caleb Young",
+      "role": "Secondary",
+      "phone": "812-917-1504",
+      "email": "caleb@ersth.com"
+    }
+  ],
+  "services": {
+    "primary": "Roofing Replacement",
+    "additional": ["Roofing Repair", "Gutters", "Siding", "Windows", "Storm Damage"],
+    "roofing_systems": ["Asphalt Shingles", "Lifetime Shingles", "Metal", "Flat Roof"],
+    "mobile_homes": true
+  },
+  "offer_details": {
+    "fast_action_discount": "$500 Off",
+    "financing": "No Payments, No Interest, 0% APR — Low Monthly Options",
+    "financing_provider": "Foundation Finance",
+    "credit_requirements": "All Credit Welcome",
+    "material_warranty": "Up to 50 Years",
+    "labor_warranty_featured": false
+  },
+  "differentiators": [
+    "Veteran-Owned & Operated — Led by Troy Clark MBA, U.S. Army Veteran (1997–2005)",
+    "Eagle Scout & Award-Winning Entrepreneur",
+    "IICRC Certified & Xactimate Certified",
+    "Division of Elite Restoration Solutions — Insurance Claims Experts",
+    "Trusted Manufacturers: Owens Corning, CertainTeed, Malarkey, TAMKO",
+    "Up to 50-Year Material Warranty",
+    "0% APR Financing — All Credit Welcome"
+  ],
+  "certifications": ["Veteran-Owned", "IICRC Certified", "Xactimate Certified"],
+  "manufacturers": ["Owens Corning", "CertainTeed", "Malarkey Roofing Products", "TAMKO"],
+  "brand": {
+    "primary_color": "#1e40af",
+    "secondary_color": "#ff6b35",
+    "accent_color": "#ff6b35",
+    "background_dark": "#0f2167",
+    "background_light": "#f8fafc",
+    "text_dark": "#1e293b",
+    "text_light": "#ffffff",
+    "font_heading": "Montserrat",
+    "font_body": "Open Sans",
+    "logo_path": null,
+    "hero_photo_path": null,
+    "gallery_photos": []
+  },
+  "reviews": [
+    {
+      "name": "Deborah M.",
+      "rating": 5,
+      "body": "Elite Roofing did an incredible job on our storm-damaged roof. Troy and his team handled everything — even helped us navigate the insurance claim process. From inspection to final cleanup, they were professional, on time, and the quality is outstanding. Highly recommend to anyone in Terre Haute!"
+    },
+    {
+      "name": "Marcus T.",
+      "rating": 5,
+      "body": "I was skeptical at first since they're a newer company, but these guys are the real deal. Troy is a veteran who runs a tight ship — the crew showed up on time every day, the job was done faster than quoted, and they left the yard cleaner than they found it. The 50-year warranty sealed the deal for me."
+    },
+    {
+      "name": "Linda K.",
+      "rating": 5,
+      "body": "We had serious storm damage and Elite Roofing came out quickly for a free inspection. They worked directly with our insurance company and got us approved for a full replacement. The financing options were a lifesaver — zero interest and low monthly payments. The new roof looks amazing!"
+    },
+    {
+      "name": "James R.",
+      "rating": 5,
+      "body": "As a fellow veteran, I appreciate supporting veteran-owned businesses, and Elite Roofing did not disappoint. Troy's team replaced our aging roof using Owens Corning shingles and the craftsmanship is top-notch. They also replaced our gutters while they were at it. Will call them again without hesitation."
+    },
+    {
+      "name": "Sandra & Bill P.",
+      "rating": 5,
+      "body": "We got three estimates and Elite Roofing was the best combination of price, quality, and confidence. Troy is knowledgeable, honest, and clearly runs a certified operation. The team was respectful of our property, finished on schedule, and the cleanup was perfect. The $500 discount was a great bonus!"
+    }
+  ],
+  "crm": "VolumeUp GHL",
+  "form_fields": ["first_name", "last_name", "phone", "email", "address", "service_type"],
+  "facebook_pixel_id": "YOUR_PIXEL_ID",
+  "ghl_webhook_url": "YOUR_GHL_WEBHOOK_URL",
+  "builder": "netlify",
+  "form_handler": "netlify_forms"
+}
