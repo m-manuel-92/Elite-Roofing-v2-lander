@@ -271,6 +271,29 @@
       color:var(--color-text-dark);font-size:.9rem;
     }
 
+    /* ── SURVEY ── */
+    .survey-progress-wrap{height:6px;background:#e2e8f0;border-radius:3px;margin-bottom:10px;overflow:hidden}
+    .survey-progress-bar{height:100%;background:var(--color-secondary);border-radius:3px;transition:width .4s ease}
+    .survey-counter{font-family:var(--font-heading);font-size:.8rem;font-weight:700;color:var(--color-text-mid);margin-bottom:20px;text-align:center;letter-spacing:.5px;text-transform:uppercase}
+    .survey-step{display:none}
+    .survey-step.active{display:block}
+    .survey-step.slide-out{animation:slideOut .25s ease forwards}
+    .survey-step.slide-in{animation:slideIn .25s ease forwards}
+    @keyframes slideOut{to{opacity:0;transform:translateX(-30px)}}
+    @keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+    .survey-q{font-family:var(--font-heading);font-size:1.2rem;font-weight:800;color:var(--color-primary-dark);margin-bottom:18px;line-height:1.3}
+    .survey-options{display:flex;flex-direction:column;gap:10px}
+    .survey-options--2col{flex-direction:row;gap:12px}
+    .survey-options--2col .survey-option{flex:1}
+    .survey-option{
+      background:#f8fafc;border:2px solid #e2e8f0;border-radius:8px;
+      padding:14px 18px;font-family:var(--font-heading);font-weight:600;
+      font-size:.95rem;color:var(--color-text-dark);cursor:pointer;
+      text-align:left;transition:all .15s;
+    }
+    .survey-option:hover{border-color:var(--color-primary);background:#eff6ff;color:var(--color-primary)}
+    .survey-option.selected{border-color:var(--color-secondary);background:#fff5f0;color:var(--color-accent-dark)}
+
     /* ── LEAD FORM ── */
     #lead-form{background:linear-gradient(135deg,#0f2167 0%,#1e40af 100%);padding:64px 0}
     .form-wrap{
@@ -399,11 +422,7 @@
         ELITE ROOFING
         <span>🇺🇸 Veteran-Owned · Terre Haute, IN</span>
       </a>
-      <a href="tel:8122347285" class="nav-phone" aria-label="Call Elite Roofing at (812) 234-7285">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.08 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
-        (812) 234-7285
-      </a>
-      <a href="#lead-form" class="nav-cta" aria-label="Get your free estimate">Get Free Estimate</a>
+      <a href="#lead-form" class="nav-cta" style="display:inline-flex;align-items:center" aria-label="Get your free estimate">Get Free Estimate →</a>
     </div>
   </header>
 
@@ -438,7 +457,6 @@
           </div>
           <div class="hero-cta-group">
             <a href="#lead-form" class="btn-primary" aria-label="Claim your $500 discount — get a free estimate">Claim My $500 Discount →</a>
-            <a href="tel:8122347285" style="color:#94a3b8;font-family:var(--font-heading);font-size:.95rem;" aria-label="Call us at (812) 234-7285">Or call: (812) 234-7285</a>
           </div>
           <p class="hero-disclaimer">No obligation. Free inspection. Response within 24 hours.</p>
         </div>
@@ -543,8 +561,8 @@
           <div class="process-step" role="listitem">
             <div class="step-num" aria-label="Step 1">1</div>
             <div class="step-content">
-              <h3>Submit Your Free Estimate Request</h3>
-              <p>Fill out the short form below (takes 60 seconds). No commitment required — just your basic info and what you need.</p>
+              <h3>Answer 4 Quick Questions</h3>
+              <p>Takes 60 seconds. Tell us about your roof — no commitment, no obligation.</p>
             </div>
           </div>
           <div class="process-step" role="listitem">
@@ -638,71 +656,107 @@
             <h2>Get Your Free Roof Estimate Today</h2>
             <p>Takes 60 seconds. No commitment. A certified specialist calls you within 24 hours.</p>
           </div>
-          <form name="lead-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you" novalidate aria-label="Lead capture form">
-            <input type="hidden" name="bot-field" />
-            <input type="hidden" name="form-name" value="lead-form" />
-            <input type="hidden" name="fbclid" id="fbclid-field" value="" />
+          <!-- MULTI-STEP SURVEY -->
+          <div id="survey">
+            <!-- Progress -->
+            <div class="survey-progress-wrap">
+              <div class="survey-progress-bar" id="surveyProgress" style="width:20%"></div>
+            </div>
+            <p class="survey-counter" id="surveyCounter">Step 1 of 5</p>
 
-            <div class="form-row">
-              <div class="field">
-                <label for="fname">First Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="fname" name="first_name" required autocomplete="given-name" placeholder="Jane" aria-required="true" />
-              </div>
-              <div class="field">
-                <label for="lname">Last Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="lname" name="last_name" required autocomplete="family-name" placeholder="Smith" aria-required="true" />
+            <!-- Step 1 -->
+            <div class="survey-step active" data-step="1">
+              <h3 class="survey-q">What type of roofing help do you need?</h3>
+              <div class="survey-options">
+                <button class="survey-option" data-field="service" data-value="Roof Replacement">🏠 Roof Replacement</button>
+                <button class="survey-option" data-field="service" data-value="Roof Repair">🔧 Roof Repair</button>
+                <button class="survey-option" data-field="service" data-value="Storm / Hail Damage">⛈️ Storm / Hail Damage</button>
+                <button class="survey-option" data-field="service" data-value="Gutters or Siding">🏡 Gutters or Siding</button>
+                <button class="survey-option" data-field="service" data-value="Not Sure Yet">🤔 Not Sure Yet</button>
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="field">
-                <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
-                <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(812) 555-0100" aria-required="true" />
-              </div>
-              <div class="field">
-                <label for="email">Email Address <span aria-hidden="true">*</span></label>
-                <input type="email" id="email" name="email" required autocomplete="email" placeholder="jane@email.com" aria-required="true" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="service">Service Needed <span aria-hidden="true">*</span></label>
-                <select id="service" name="service" required aria-required="true">
-                  <option value="" disabled selected>Select a service…</option>
-                  <option value="Roofing Replacement">Roofing Replacement</option>
-                  <option value="Roofing Repair">Roofing Repair</option>
-                  <option value="Storm Damage Inspection">Storm Damage Inspection</option>
-                  <option value="Gutters">Gutters</option>
-                  <option value="Siding">Siding</option>
-                  <option value="Windows">Windows</option>
-                  <option value="Insurance Claim Assistance">Insurance Claim Assistance</option>
-                  <option value="Other">Other / Not Sure</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="zip">ZIP Code <span aria-hidden="true">*</span></label>
-                <input type="text" id="zip" name="zip_code" required pattern="[0-9]{5}" inputmode="numeric" placeholder="47802" aria-required="true" aria-describedby="zip-hint" />
-                <span id="zip-hint" class="sr-only">5-digit ZIP code</span>
+            <!-- Step 2 -->
+            <div class="survey-step" data-step="2">
+              <h3 class="survey-q">How old is your current roof?</h3>
+              <div class="survey-options">
+                <button class="survey-option" data-field="roof_age" data-value="Less than 5 years">Less than 5 years</button>
+                <button class="survey-option" data-field="roof_age" data-value="5–10 years">5–10 years</button>
+                <button class="survey-option" data-field="roof_age" data-value="10–20 years">10–20 years</button>
+                <button class="survey-option" data-field="roof_age" data-value="20+ years">20+ years</button>
+                <button class="survey-option" data-field="roof_age" data-value="Not sure">Not sure</button>
               </div>
             </div>
 
-            <div class="field" style="margin-bottom:16px">
-              <label for="message">Tell Us About Your Roof (optional)</label>
-              <textarea id="message" name="message" rows="3" placeholder="Any storm damage? Age of roof? Specific concerns? Let us know…"></textarea>
+            <!-- Step 3 -->
+            <div class="survey-step" data-step="3">
+              <h3 class="survey-q">Have you noticed any of the following?</h3>
+              <div class="survey-options">
+                <button class="survey-option" data-field="roof_issue" data-value="Missing or damaged shingles">Missing or damaged shingles</button>
+                <button class="survey-option" data-field="roof_issue" data-value="Leaks or water damage">Leaks or water damage inside</button>
+                <button class="survey-option" data-field="roof_issue" data-value="Storm or hail damage">Storm or hail damage</button>
+                <button class="survey-option" data-field="roof_issue" data-value="Just want an inspection">Just want an inspection</button>
+                <button class="survey-option" data-field="roof_issue" data-value="Multiple issues">Multiple issues</button>
+              </div>
             </div>
 
-            <p class="tcpa-notice">
-              By submitting this form, you agree to receive SMS messages and phone calls from <strong>Elite Roofing</strong> at the number provided, including autodialed calls. Message &amp; data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out of SMS. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a>.
-            </p>
-
-            <div class="form-submit-wrap">
-              <button type="submit" class="btn-primary btn-form" aria-label="Submit for free estimate and save $500">
-                Get My Free Estimate — Save $500 →
-              </button>
-              <p class="form-note">🔒 Your information is secure and will never be sold.</p>
+            <!-- Step 4 -->
+            <div class="survey-step" data-step="4">
+              <h3 class="survey-q">Do you own your home?</h3>
+              <div class="survey-options survey-options--2col">
+                <button class="survey-option" data-field="homeowner" data-value="Yes">✅ Yes, I own it</button>
+                <button class="survey-option" data-field="homeowner" data-value="No">❌ No, I rent</button>
+              </div>
             </div>
-          </form>
+
+            <!-- Step 5: Contact -->
+            <div class="survey-step" data-step="5">
+              <h3 class="survey-q">Almost done! Where should we send your free estimate?</h3>
+              <form name="lead-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you" novalidate aria-label="Lead capture form">
+                <input type="hidden" name="bot-field" />
+                <input type="hidden" name="form-name" value="lead-form" />
+                <input type="hidden" name="fbclid" id="fbclid-field" value="" />
+                <input type="hidden" name="service" id="ans-service" value="" />
+                <input type="hidden" name="roof_age" id="ans-roof_age" value="" />
+                <input type="hidden" name="roof_issue" id="ans-roof_issue" value="" />
+                <input type="hidden" name="homeowner" id="ans-homeowner" value="" />
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="fname">First Name <span aria-hidden="true">*</span></label>
+                    <input type="text" id="fname" name="first_name" required autocomplete="given-name" placeholder="Jane" aria-required="true" />
+                  </div>
+                  <div class="field">
+                    <label for="lname">Last Name <span aria-hidden="true">*</span></label>
+                    <input type="text" id="lname" name="last_name" required autocomplete="family-name" placeholder="Smith" aria-required="true" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+                    <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="(812) 555-0100" aria-required="true" />
+                  </div>
+                  <div class="field">
+                    <label for="zip">ZIP Code <span aria-hidden="true">*</span></label>
+                    <input type="text" id="zip" name="zip_code" required pattern="[0-9]{5}" inputmode="numeric" placeholder="47802" aria-required="true" />
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:16px">
+                  <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" required autocomplete="email" placeholder="jane@email.com" aria-required="true" />
+                </div>
+                <p class="tcpa-notice">
+                  By submitting this form, you agree to receive SMS messages and phone calls from <strong>Elite Roofing</strong> at the number provided, including autodialed calls. Message &amp; data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out of SMS. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a>.
+                </p>
+                <div class="form-submit-wrap">
+                  <button type="submit" class="btn-primary btn-form" aria-label="Submit for free estimate and save $500">
+                    Get My Free Estimate — Save $500 →
+                  </button>
+                  <p class="form-note">🔒 Your information is secure and will never be sold.</p>
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -761,8 +815,7 @@
 
   <!-- STICKY MOBILE CTA -->
   <div class="mobile-sticky-cta" aria-label="Quick contact options">
-    <a href="tel:8122347285" class="mob-call" aria-label="Call Elite Roofing">📞 Call Now</a>
-    <a href="#lead-form" class="mob-form" aria-label="Get free estimate">Get Free Estimate</a>
+    <a href="#lead-form" class="mob-form" style="flex:1" aria-label="Get free estimate">🎯 Get My Free Estimate — Save $500</a>
   </div>
 
   <!-- FOOTER -->
@@ -789,7 +842,6 @@
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="tel:8122347285">Call Us</a></li>
           <li><a href="#lead-form">Free Estimate</a></li>
           <li><a href="/privacy">Privacy Policy</a></li>
           <li><a href="/terms">Terms &amp; Conditions</a></li>
@@ -832,6 +884,51 @@
     var p=new URLSearchParams(window.location.search);
     var f=p.get('fbclid');
     if(f){var el=document.getElementById('fbclid-field');if(el)el.value=f;}
+  })();
+
+  // Multi-step survey
+  (function(){
+    var TOTAL=5;
+    var currentStep=1;
+    var answers={};
+
+    function showStep(n){
+      document.querySelectorAll('.survey-step').forEach(function(s){s.classList.remove('active')});
+      var next=document.querySelector('.survey-step[data-step="'+n+'"]');
+      if(next){next.classList.add('active')}
+      document.getElementById('surveyCounter').textContent='Step '+n+' of '+TOTAL;
+      document.getElementById('surveyProgress').style.width=(n/TOTAL*100)+'%';
+    }
+
+    document.querySelectorAll('.survey-option').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var field=btn.dataset.field;
+        var val=btn.dataset.value;
+        answers[field]=val;
+        // Highlight selected
+        var siblings=btn.closest('.survey-options').querySelectorAll('.survey-option');
+        siblings.forEach(function(b){b.classList.remove('selected')});
+        btn.classList.add('selected');
+        // Advance after brief delay
+        setTimeout(function(){
+          currentStep++;
+          if(currentStep<=TOTAL){showStep(currentStep);}
+        },300);
+      });
+    });
+
+    // On form submit, write hidden fields
+    var form=document.querySelector('#survey form');
+    if(form){
+      form.addEventListener('submit',function(){
+        document.getElementById('ans-service').value=answers.service||'';
+        document.getElementById('ans-roof_age').value=answers.roof_age||'';
+        document.getElementById('ans-roof_issue').value=answers.roof_issue||'';
+        document.getElementById('ans-homeowner').value=answers.homeowner||'';
+      });
+    }
+
+    showStep(1);
   })();
   </script>
 </body>
